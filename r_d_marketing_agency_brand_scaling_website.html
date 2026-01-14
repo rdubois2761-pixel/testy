@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RD Marketing</title>
+  <meta name="description" content="RD Marketing Agency — premium, minimal performance marketing for modern brands." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --panel: #111111;
+      --text: #f5f5f5;
+      --muted: #a0a0a0;
+      --gold: #c9a24a;
+      --border: rgba(255, 255, 255, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -200px, rgba(201, 162, 74, 0.15), transparent), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 14px;
+    }
+
+    .brand {
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .cta {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d4af5c, #b48b35);
+      color: #000;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      will-change: transform;
+    }
+
+    .cta:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .cta:active { transform: translateY(0) scale(0.98); }
+
+    /* Mobile Nav */
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+
+    .hamburger:hover { background: rgba(255, 255, 255, 0.04); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      padding: 20px;
+      background: #0d0d0d;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu a {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .mobile-menu a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .secondary-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.03); }
+    .secondary-btn:active { transform: translateY(0) scale(0.98); }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .item {
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .item h3 { margin-bottom: 10px; }
+
+    .item p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 800px;
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f0f0f;
+    }
+
+    .faq-question {
+      background: none;
+      border: none;
+      color: var(--text);
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-question span { color: var(--gold); font-weight: 600; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 20px;
+      color: var(--muted);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 20px 20px;
+    }
+
+    footer {
+      padding: 50px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* AI Assistant (UI only, no external scripts) */
+    .ai-launcher {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(17, 17, 17, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .ai-launcher:hover { transform: translateY(-2px); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7); }
+    .ai-launcher:active { transform: translateY(0) scale(0.97); }
+
+    .ai-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(201, 162, 74, 0.35);
+    }
+
+    .ai-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .ai-card {
+      width: min(420px, 100%);
+      border-radius: 18px;
+      background: rgba(15, 15, 15, 0.95);
+      border: 1px solid var(--border);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .ai-card-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ai-card-header strong { font-weight: 600; }
+    .ai-card-header small { color: var(--muted); font-size: 13px; display: block; margin-top: 2px; }
+
+    .ai-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .ai-close:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+
+    .ai-card-body { padding: 18px; }
+
+    .ai-note { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+
+    .ai-form { display: grid; gap: 10px; }
+
+    .ai-input {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .ai-input:focus {
+      border-color: rgba(201, 162, 74, 0.35);
+      box-shadow: 0 0 0 4px rgba(201, 162, 74, 0.08);
+    }
+
+    .ai-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+    .ai-btn {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #0d0d0d;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ai-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, #d4af5c, #b48b35);
+      color: #000;
+    }
+
+    .ai-btn:hover { filter: brightness(1.03); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .hero { padding: 80px 0 60px; }
+      .hero h1 { font-size: 36px; }
+    }
+
+    @media (max-width: 480px) {
+      .ai-launcher { right: 14px; bottom: 14px; }
+      .ai-modal { padding: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+    <div class="brand">RD Marketing</div>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://calendly.com/rdmarketinggagency/30min" target="_blank" rel="noopener" class="cta">Book a Meeting</a>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://calendly.com/rdmarketinggagency/30min" target="_blank" rel="noopener">Book a Meeting</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>We Build Advertising Systems That Attract Better Clients</h1>
+      <p>RD Marketing helps modern brands grow with precise strategy, high-performing creatives, and paid campaigns designed for long-term results.</p>
+      <div class="hero-actions">
+        <a href="https://calendly.com/rdmarketinggagency/30min" target="_blank" rel="noopener" class="cta">Book a Free Strategy Call</a>
+        <a href="#process" class="secondary-btn">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2>What We Do</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>Paid Advertising</h3>
+          <p>Facebook, Instagram, Google, and TikTok campaigns engineered to generate qualified leads.</p>
+        </div>
+        <div class="item">
+          <h3>Creative Strategy</h3>
+          <p>Messaging and visuals designed to capture attention and convert high-intent prospects.</p>
+        </div>
+        <div class="item">
+          <h3>Funnel Optimization</h3>
+          <p>Landing pages and flows optimized to improve conversion rates and reduce wasted spend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <h2>Our Process</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>1. Strategy</h3>
+          <p>We align on goals, audience, and positioning before any campaign launches.</p>
+        </div>
+        <div class="item">
+          <h3>2. Build</h3>
+          <p>We design your ad structure, creatives, and targeting for strong early performance.</p>
+        </div>
+        <div class="item">
+          <h3>3. Launch</h3>
+          <p>Campaigns go live with careful tracking and structured testing.</p>
+        </div>
+        <div class="item">
+          <h3>4. Optimize</h3>
+          <p>Continuous refinement to improve efficiency and scale what works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2>About Us</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>Ryan Dubois — Founder</h3>
+          <p>Ryan leads strategy, creative direction, and client growth. He works closely with every client to ensure campaigns align with real business goals and deliver meaningful results.</p>
+        </div>
+        <div class="item">
+          <h3>Derek Degroat — Co‑Founder</h3>
+          <p>Derek manages performance, data, and operations. His focus is on optimization, consistency, and making sure every campaign runs smoothly behind the scenes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>FAQs</h2>
+      <div class="faq">
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">How do ads work? <span>+</span></button>
+          <div class="faq-answer">
+            <p>We run targeted campaigns on platforms like Meta, Google, and TikTok to place your offer directly in front of ideal customers who are most likely to convert.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">How does brand scaling work? <span>+</span></button>
+          <div class="faq-answer">
+            <p>Brand scaling means building systems that grow consistently over time: stronger messaging, better creatives, smarter targeting, and continuous optimization.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">How will you help my business? <span>+</span></button>
+          <div class="faq-answer">
+            <p>We provide strategy, execution, and performance tracking so you always know what is happening, why it is happening, and how it improves your results.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2>Book a Free Strategy Call</h2>
+      <p style="color: var(--muted); max-width: 600px; margin-top: 10px;">Schedule a call and receive honest feedback, clear direction, and a personalized growth plan.</p>
+      <div style="margin-top: 30px; display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="https://calendly.com/rdmarketinggagency/30min" target="_blank" rel="noopener" class="cta">Book Your Free Call</a>
+        <a href="mailto:rdmarketinggagency@gmail.com" class="secondary-btn">Email Us Directly</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Booking Assistant (lead capture → opens Calendly) -->
+<button class="ai-launcher" id="aiLauncher" aria-label="Open booking assistant">
+  <div class="ai-dot"></div>
+</button>
+
+<div class="ai-modal" id="aiModal" aria-hidden="true">
+  <div class="ai-card" role="dialog" aria-modal="true" aria-label="Booking assistant">
+    <div class="ai-card-header">
+      <div>
+        <strong>Booking Assistant</strong>
+        <small>Industry + contact → then we send you to Calendly</small>
+      </div>
+      <button class="ai-close" id="aiClose" aria-label="Close">✕</button>
+    </div>
+
+    <div class="ai-card-body">
+      <div class="ai-note" id="aiNote">Ask a quick question, and we’ll route you to the right call.</div>
+      <div id="aiStatus" class="ai-note" style="display:none;margin-top:-6px;">Checking assistant…</div>
+
+      <div id="aiChat" style="display:flex;flex-direction:column;gap:12px;">
+        <div id="aiChatMessages" style="height:260px;overflow:auto;border:1px solid var(--border);border-radius:14px;background:#0d0d0d;padding:12px;"></div>
+
+        <div style="display:flex;gap:10px;">
+          <input class="ai-input" id="aiChatInput" placeholder="Type here…" autocomplete="off" />
+          <button class="ai-btn primary" id="aiChatSend" type="button">Send</button>
+        </div>
+
+        <div id="aiContactWrap" style="display:none;margin-top:6px;border-top:1px solid var(--border);padding-top:12px;">
+          <div class="ai-note" style="margin-bottom:10px;">Almost done — where should we send your details?</div>
+          <div class="ai-form">
+            <input class="ai-input" id="leadIndustry" name="industry" placeholder="Industry (e.g., roofing, ecom, dental)" required />
+            <input class="ai-input" id="leadEmail" name="email" type="email" placeholder="Email" required />
+            <input class="ai-input" id="leadPhone" name="phone" type="tel" placeholder="Phone number" required />
+            <input class="ai-input" id="leadName" name="name" placeholder="Name (optional)" />
+            <div class="ai-actions">
+              <button class="ai-btn primary" id="aiContinueBooking" type="button">Continue to Booking</button>
+              <a class="ai-btn" href="https://calendly.com/rdmarketinggagency/30min" target="_blank" rel="noopener">Open Calendly</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 RD Marketing Agency · rdmarketinggagency@gmail.com · Built for growing businesses
+  </div>
+</footer>
+
+<script>
+  // Guard against double-initialization (prevents "Identifier has already been declared")
+  (function initRDMarketingSite() {
+    if (window.__rdMarketingInit) return;
+    window.__rdMarketingInit = true;
+
+    // Mobile menu toggle
+    var hamburgerBtn = document.getElementById('hamburger');
+    var mobileMenuEl = document.getElementById('mobileMenu');
+
+    if (hamburgerBtn && mobileMenuEl) {
+      hamburgerBtn.addEventListener('click', function () {
+        mobileMenuEl.style.display = (mobileMenuEl.style.display === 'flex') ? 'none' : 'flex';
+      });
+
+      // Close mobile menu on link click
+      mobileMenuEl.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenuEl.style.display = 'none';
+        });
+      });
+    }
+
+    // FAQ accordion (only one open at a time)
+    var faqButtons = document.querySelectorAll('.faq-question');
+    faqButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var item = button.closest('.faq-item');
+        if (!item) return;
+
+        var isOpen = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('active'); });
+        if (!isOpen) item.classList.add('active');
+      });
+    });
+
+    // Booking assistant modal
+    var aiLauncherEl = document.getElementById('aiLauncher');
+    var aiModalEl = document.getElementById('aiModal');
+    var aiCloseEl = document.getElementById('aiClose');
+    var aiChatMessagesEl = document.getElementById('aiChatMessages');
+    var aiChatInputEl = document.getElementById('aiChatInput');
+    var aiChatSendEl = document.getElementById('aiChatSend');
+    var aiContactWrapEl = document.getElementById('aiContactWrap');
+    var aiContinueBookingBtn = document.getElementById('aiContinueBooking');
+
+    function openAIModal() {
+      if (!aiModalEl) return;
+      aiModalEl.style.display = 'flex';
+      aiModalEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAIModal() {
+      if (!aiModalEl) return;
+      aiModalEl.style.display = 'none';
+      aiModalEl.setAttribute('aria-hidden', 'true');
+    }
+
+    if (aiLauncherEl) aiLauncherEl.addEventListener('click', openAIModal);
+    if (aiCloseEl) aiCloseEl.addEventListener('click', closeAIModal);
+
+    if (aiModalEl) {
+      aiModalEl.addEventListener('click', function (e) {
+        if (e.target === aiModalEl) closeAIModal();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && aiModalEl && aiModalEl.style.display === 'flex') closeAIModal();
+    });
+
+    // --- AI Chat (serverless on Vercel) ---
+    var aiState = {
+      threadId: null,
+      summary: '',
+      readyForContact: false,
+    };
+
+    function appendMsg(role, text) {
+      if (!aiChatMessagesEl) return;
+      var wrap = document.createElement('div');
+      wrap.style.display = 'flex';
+      wrap.style.marginBottom = '10px';
+      wrap.style.justifyContent = (role === 'user') ? 'flex-end' : 'flex-start';
+
+      var bubble = document.createElement('div');
+      bubble.style.maxWidth = '82%';
+      bubble.style.padding = '10px 12px';
+      bubble.style.borderRadius = '14px';
+      bubble.style.border = '1px solid var(--border)';
+      bubble.style.background = (role === 'user') ? 'rgba(201,162,74,0.14)' : 'rgba(255,255,255,0.03)';
+      bubble.style.color = (role === 'user') ? '#f5f5f5' : 'var(--text)';
+      bubble.style.whiteSpace = 'pre-wrap';
+      bubble.textContent = text;
+
+      wrap.appendChild(bubble);
+      aiChatMessagesEl.appendChild(wrap);
+      aiChatMessagesEl.scrollTop = aiChatMessagesEl.scrollHeight;
+    }
+
+    async function sendToAI(userText) {
+      // Calls your Vercel function at /api/chat
+      var res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          threadId: aiState.threadId,
+          message: userText,
+          calendlyUrl: 'https://calendly.com/rdmarketinggagency/30min'
+        }),
+      });
+
+      if (!res.ok) throw new Error('AI request failed');
+      return res.json();
+    }
+
+    async function handleSend() {
+      if (!aiChatInputEl) return;
+      var text = (aiChatInputEl.value || '').trim();
+      if (!text) return;
+
+      aiChatInputEl.value = '';
+      appendMsg('user', text);
+
+      try {
+        aiChatSendEl && (aiChatSendEl.disabled = true);
+        var data = await sendToAI(text);
+
+        if (data.threadId) aiState.threadId = data.threadId;
+        if (data.summary) aiState.summary = data.summary;
+
+        appendMsg('assistant', data.reply || 'Got it.');
+
+        if (data.readyForContact) {
+          aiState.readyForContact = true;
+          if (aiContactWrapEl) aiContactWrapEl.style.display = 'block';
+        }
+      } catch (err) {
+        appendMsg('assistant', 'Looks like there was a small hiccup. You can still book your strategy call here: https://calendly.com/rdmarketinggagency/30min');
+      } finally {
+        aiChatSendEl && (aiChatSendEl.disabled = false);
+      }
+    }
+
+    // Seed greeting when modal opens
+    async function checkAIBackend() {
+      // Lightweight check: if /api/chat isn't deployed you'll get a 404.
+      // We intentionally avoid sending any content.
+      var statusEl = document.getElementById('aiStatus');
+      if (!statusEl) return;
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Checking assistant…';
+
+      try {
+        var res = await fetch('/api/chat', { method: 'OPTIONS' });
+        // If endpoint exists, it should respond with something other than 404.
+        if (res.status === 404) {
+          statusEl.textContent = 'AI backend is not deployed yet (missing /api/chat). The chat will not respond until it’s live on Vercel.';
+        } else {
+          statusEl.textContent = 'AI assistant is connected.';
+          setTimeout(function () { statusEl.style.display = 'none'; }, 2200);
+        }
+      } catch (e) {
+        statusEl.textContent = 'AI assistant can’t reach the server right now. Check your Vercel deploy + environment variables.';
+      }
+    }
+
+    function seedGreeting() {
+      if (!aiChatMessagesEl) return;
+      if (aiChatMessagesEl.dataset.seeded === '1') return;
+      aiChatMessagesEl.dataset.seeded = '1';
+      appendMsg('assistant', "Hey — I’m the RD Booking Assistant. What industry are you in, and what are you trying to improve (leads, sales, bookings, etc.)?");
+    }
+
+    if (aiLauncherEl) {
+      aiLauncherEl.addEventListener('click', function(){
+        openAIModal();
+        checkAIBackend();
+        seedGreeting();
+        setTimeout(function(){ aiChatInputEl && aiChatInputEl.focus(); }, 50);
+      });
+    }
+
+    if (aiChatSendEl) aiChatSendEl.addEventListener('click', handleSend);
+    if (aiChatInputEl) {
+      aiChatInputEl.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') handleSend();
+      });
+    }
+
+    // When user continues to booking, send lead to /api/lead then open Calendly
+    async function submitLeadAndBook() {
+      var industry = (document.getElementById('leadIndustry') || {}).value || '';
+      var email = (document.getElementById('leadEmail') || {}).value || '';
+      var phone = (document.getElementById('leadPhone') || {}).value || '';
+      var name = (document.getElementById('leadName') || {}).value || '';
+
+      industry = industry.trim();
+      email = email.trim();
+      phone = phone.trim();
+      name = name.trim();
+
+      if (!industry || !email || !phone) return;
+
+      try {
+        await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            industry: industry,
+            email: email,
+            phone: phone,
+            summary: aiState.summary,
+            threadId: aiState.threadId,
+            source: 'website_ai_assistant'
+          }),
+        });
+      } catch (e) {
+        // If email fails, still allow booking.
+      }
+
+      window.open('https://calendly.com/rdmarketinggagency/30min', '_blank', 'noopener');
+      closeAIModal();
+    }
+
+    if (aiContinueBookingBtn) {
+      aiContinueBookingBtn.addEventListener('click', submitLeadAndBook);
+    }
+  })();
+</script>
+
+</body>
+</html>
